@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Zoho Books – Zoho Payments</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.top,.side,.nav li,.conf,.tour{white-space:nowrap}
+body{font-family:Inter,"SF Pro Text",-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2033;font-size:14px;height:100vh;overflow:hidden;background:#fff}
+img{display:block}
+button{font:inherit;cursor:pointer}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:47px;background:#21263c;color:#fff;display:flex;align-items:center;z-index:10}
+.brand{width:220px;height:47px;display:flex;align-items:center;gap:8px;padding-left:14px;border-right:1px solid #394058;font-size:18px;font-weight:500}
+.brand img{width:26px;height:26px}
+.hist{margin-left:12px;width:16px}
+.hist img{margin-left:0}
+.search{margin-left:16px;width:300px;height:36px;background:#333850;border:1px solid #5b6178;border-radius:6px;display:flex;align-items:center;padding:0 6px;color:#9aa0b3;font-size:14px}
+.search .si{width:16px;height:16px}.search .dd{width:8px;height:8px;margin:0 8px 0 5px}
+.search .sep{width:1px;height:100%;background:#5b6178;margin-right:10px}
+.spacer{flex:1}
+.testorg{font-size:14px;margin-right:28px}.testorg b{font-weight:600}
+.org{display:flex;align-items:center;gap:6px;font-size:14px;padding-right:16px;border-right:1px solid #4a5068;height:22px;margin-right:16px}
+.org img{width:8px;height:8px}
+.plus{width:32px;height:32px;background:#408dfb;border-radius:4px;display:flex;align-items:center;justify-content:center;margin-right:18px}
+.plus img{width:20px;height:20px}
+.ti{width:16px;height:16px;margin-right:24px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#eee;margin-right:16px;position:relative;overflow:hidden}
+.avatar:before{content:"";position:absolute;left:11px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #d8d8d8}
+.avatar:after{content:"";position:absolute;left:6px;top:18px;width:20px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #d8d8d8}
+.grid{width:18px;height:18px;margin-right:14px}
+/* sidebar */
+.side{position:fixed;top:47px;bottom:0;left:0;width:220px;background:#fff;border-right:1px solid #e3e5ec;z-index:5;overflow:hidden}
+.nav{list-style:none;margin-top:10px}
+.nav li{height:30px;margin-bottom:6px;display:flex;align-items:center;font-size:13px;font-weight:400;color:#262a3c;position:relative;padding-left:31px}
+.nav li .ar{position:absolute;left:14px;width:8px;height:8px}
+.nav li.n .ar{display:none}
+.nav li .ic{width:20px;height:20px;margin-right:8px}
+.nav li.n{padding-left:31px}
+.apps{margin:42px 0 0 15px;font-size:12.5px;color:#6b7086;letter-spacing:.3px;height:20px}
+.apps+ul{margin-top:12px}
+.nav li.act{background:#408dfb;color:#fff;margin:0 10px 6px;width:200px;padding-left:21px;border-radius:5px;height:30px;font-size:13px;font-weight:500}
+.nav li.act .ic{margin-right:8px;width:18px;height:18px}
+.offer{margin-left:7px;width:62px;height:22px}
+.conf{margin:41px 10px 0;width:200px;height:34px;border-radius:5px;background:#eceefa;display:flex;align-items:center;padding-left:21px;font-size:13px;color:#262a3c;gap:7px}
+.conf img{width:8px;height:8px}
+.tour{position:absolute;left:11px;top:741px;width:200px;height:30px;border:1px solid #e3e5ec;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:10.5px;font-weight:600;color:#1d2033;text-transform:uppercase}
+.tour i{width:7px;height:7px;border-radius:50%;background:#2d6cdf}
+.collapse{position:absolute;left:181px;bottom:0;width:39px;height:32px;background:#eceefa;display:flex;align-items:center;justify-content:center}
+.collapse img{width:16px;height:16px}
+/* right bar */
+.rbar{position:fixed;top:47px;bottom:0;right:0;width:43px;background:#fff;border-left:1px solid #e3e5ec;z-index:5;display:flex;flex-direction:column;align-items:center;padding-top:10px}
+.rbar img{margin-bottom:16px}
+.rbar .dots{width:20px;border-top:2px dotted #d4d7e0;margin:0 0 16px}
+.rbar .bell{position:relative;width:32px;height:32px;margin:6px 0 10px}
+.rbar .bell:before{content:"";position:absolute;left:0;top:0;width:28px;height:30px;border-radius:50% 50% 30% 30%;background:#000;transform:rotate(-20deg)}
+.rbar .bell b{position:absolute;right:-6px;top:-6px;background:#e53935;color:#fff;font-size:10px;font-weight:500;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid #fff}
+.rbar .next{position:absolute;bottom:6px;right:3px;width:30px;height:30px;border-radius:50%;background:#eef0f5;display:flex;align-items:center;justify-content:center}
+.rbar .next img{width:8px;height:12px;margin:0}
+/* main */
+main{position:fixed;top:47px;bottom:0;left:220px;right:43px;overflow:auto;background:#fff}
+.hero{background:#fafaff;height:318px}
+.wrap{position:relative;width:1100px;margin-left:0;height:0}
+.hero-l{position:absolute;left:148px;top:25px;width:400px}
+.hero-l h1{font-size:24px;font-weight:500;display:flex;align-items:center;gap:8px;margin-top:3px}
+.hero-l h1 img{height:36px;margin-top:2px}
+.hero-l p{margin-top:21px;font-size:13px;line-height:21px;width:400px}
+.btns{display:flex;gap:14px;margin-top:35px}
+.b1{height:32px;padding:0 11px;background:#408dfb;color:#fff;border:0;border-radius:4px;font-size:13px}
+.b2{height:32px;padding:0 11px;background:#f8f8fa;color:#1d2033;border:1px solid #d9dbe3;border-radius:4px;font-size:13px}
+.fee{position:absolute;left:570px;top:30px;width:542px;height:328px;background:#fff;border-radius:8px;border-top:4px solid #1f9d55;box-shadow:0 2px 12px rgba(30,40,90,.12);padding:20px 24px;z-index:2}
+.fee h2{font-size:19px;font-weight:700;color:#1b1f3a;position:relative;display:inline-block;margin-top:2px}
+.fee h2 img{position:absolute;left:0;bottom:-10px;width:120px;height:7px}
+.fee .vp{position:absolute;right:24px;top:20px;color:#1c5bd9;font-size:13px;display:flex;align-items:center;gap:6px}
+.fee .vp img{width:13px;height:13px}
+.row{border:1px solid #e6e8f0;border-radius:6px;height:90px;margin-top:20px;display:flex;align-items:center;position:relative}
+.row+.row{margin-top:12px;height:90px}
+.row:first-of-type{margin-top:22px}
+.row .l{width:50%;padding-left:28px;display:flex;flex-direction:column;gap:4px}
+.row .l div{display:flex;align-items:center;gap:8px;font-size:13px}
+.row .l img{width:20px;height:20px}
+.row .mid{position:absolute;left:50%;top:18px;bottom:18px;border-left:1px solid #eceef4}
+.row .r{padding-left:24px;font-size:13px;color:#555a70}
+.row .r b{display:block;font-size:24px;color:#1d2033;font-weight:700;line-height:1.2}
+.row .r b small{font-size:13px;font-weight:400;color:#555a70;letter-spacing:.3px}
+.row .r span{letter-spacing:.2px}
+.note{margin-top:20px;font-size:13px;color:#262a3c}
+.cont{position:relative;width:938px;margin-left:148px;padding-top:70px;padding-bottom:40px}
+.banner{height:322px;border-radius:12px;background:linear-gradient(120deg,#f4f6ff 0%,#eaf0ff 55%,#dce6ff 80%,#e8e2ff 100%);padding:7px;position:relative}
+.banner .in{position:absolute;inset:7px;border:2px solid transparent;border-radius:8px;background:linear-gradient(120deg,#f6f8ff,#e9efff 60%,#e3ebff) padding-box,linear-gradient(90deg,#fcbe6a,#c9dcf5 50%,#c9c4ff) border-box;padding:28px 31px;overflow:hidden}
+.badge{display:block;height:22px}
+.banner h3{font-size:26px;font-weight:700;margin-top:14px;line-height:30px}
+.banner h4{font-size:21px;font-weight:400;margin-top:2px}
+.banner .d{margin-top:14px;font-size:13px;line-height:20px;color:#2d3148;width:350px;padding-bottom:12px;border-bottom:1px solid #d4d9e8}
+.banner .d b{font-weight:600}
+.banner .it{margin-top:16px;font-style:italic;font-size:13px;line-height:19px;width:440px}
+.shop{display:inline-block;margin-top:22px;height:36px;line-height:36px;background:#1d2033;color:#fff;border-radius:4px;padding:0 21px;font-size:13px}
+.lm{display:inline-flex;align-items:center;gap:3px;margin-left:20px;color:#1c5bd9;font-size:13px}
+.lm img{width:14px;height:14px}
+.posimg{position:absolute;right:0;bottom:0;height:100%;width:auto;pointer-events:none}
+.price{position:absolute;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(30,40,90,.08);padding:10px 20px;font-size:12px;color:#333}
+.price b{display:block;font-size:20px;margin-top:4px}
+.why{margin-top:36px;font-size:18px;font-weight:400}
+.sub{margin-top:11px;font-size:13px}
+.cards{display:grid;grid-template-columns:449px 449px;column-gap:41px;row-gap:40px;margin-top:32px;position:relative}
+.card{height:217px;border:1px solid #dde6f5;border-radius:20px;padding:25px 25px 0;background:#fff;position:relative;z-index:1}
+.card img{width:42px;height:42px}
+.card h5{font-size:15px;font-weight:500;margin-top:34px;line-height:24px}
+.card p{font-size:13px;line-height:21px;color:#555a70;margin-top:6px}
+.curves{position:absolute;left:449px;bottom:-18px;width:660px;height:112px}
+.curves2{position:absolute;left:720px;bottom:-24px;width:222px;height:58px;opacity:.8}
+
+.sec{margin-top:48px}
+.sec h2{font-size:18px;font-weight:400}
+.sec .sub{margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.step{border:1px solid #dde6f5;border-radius:12px;padding:20px;background:#fff;white-space:normal;position:relative}
+.step i{width:28px;height:28px;border-radius:50%;background:#e8f0ff;color:#2d6cdf;font-style:normal;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:13px}
+.step h5{font-size:14px;font-weight:500;margin-top:14px}
+.step p{font-size:13px;line-height:21px;color:#555a70;margin-top:6px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.fi{display:flex;gap:16px;border:1px solid #dde6f5;border-radius:12px;padding:18px 20px;background:#fff;white-space:normal}
+.fi .ti2{flex:none;width:40px;height:40px;border-radius:10px;background:#eef3ff;display:flex;align-items:center;justify-content:center}
+.fi svg{width:20px;height:20px;stroke:#2d6cdf;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fi h5{font-size:14px;font-weight:500}
+.fi p{font-size:13px;line-height:20px;color:#555a70;margin-top:4px}
+.fi .tag{display:inline-block;margin-top:8px;font-size:11.5px;color:#17803f;background:#e9f6ee;border-radius:4px;padding:2px 8px}
+.help{margin-top:40px;border-top:1px solid #eceef4;padding-top:18px;font-size:13px;color:#555a70}
+.help a{color:#1c5bd9}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;margin-bottom:36px}
+.opt{border:1px solid #dde6f5;border-radius:14px;padding:24px;background:#fff;white-space:normal;display:flex;flex-direction:column}
+.opt .oh{display:flex;align-items:center;gap:14px}
+.opt .ti2{width:44px;height:44px;border-radius:10px;background:#eef3ff;display:flex;align-items:center;justify-content:center}
+.opt svg{width:22px;height:22px;stroke:#2d6cdf;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opt h3{font-size:16px;font-weight:600}
+.opt>p{font-size:13px;line-height:21px;color:#555a70;margin-top:14px}
+.opt ul{list-style:none;margin:12px 0 22px;font-size:13px;line-height:26px;color:#262a3c;flex:1}
+.opt li:before{content:"✓";color:#1f9d55;font-weight:700;margin-right:8px}
+.opt .b1,.opt .b2{align-self:flex-start;height:34px;font-size:13px}
+.opt.on{border-color:#408dfb;box-shadow:0 0 0 3px #e8f0ff}
+</style></head><body>
+
+<header class="top">
+ <div class="brand"><img style="width:24px;height:24px" src="icons/02.svg" alt="">Books</div>
+ <div class="hist"><img style="width:16px;height:16px" src="icons/04.svg" alt=""></div>
+ <div class="search"><img style="width:16px;height:16px" class="si" src="icons/05.svg" alt=""><img style="width:8px;height:8px" class="dd" src="icons/06.svg" alt=""><span class="sep"></span>Search in Customers ( / )</div>
+ <div class="spacer"></div>
+ <div class="org">UX Practice Org <img style="width:8px;height:8px" src="icons/07.svg" alt=""></div>
+ <div class="plus"><img style="width:32px;height:32px" src="icons/08.svg" alt=""></div>
+ <img style="width:16px;height:16px" class="ti" src="icons/09.svg" alt=""><img style="width:16px;height:16px" class="ti" src="icons/10.svg" alt=""><img style="width:16px;height:16px" class="ti" src="icons/11.svg" alt="">
+ <div class="avatar"></div>
+ <img style="width:16px;height:16px" class="grid" src="icons/12.svg" alt="">
+</header>
+
+<aside class="side">
+ <ul class="nav">
+  <li class="n"><img style="width:16px;height:16px" class="ic" src="icons/13.svg" alt="">Home</li>
+  <li><img style="width:10px;height:10px" class="ar" src="icons/14.svg" alt=""><img style="width:16px;height:16px" class="ic" src="icons/15.svg" alt="">Items</li>
+  <li><img style="width:10px;height:10px" class="ar" src="icons/14.svg" alt=""><img style="width:16px;height:16px" class="ic" src="icons/16.svg" alt="">Sales</li>
+  <li><img style="width:10px;height:10px" class="ar" src="icons/14.svg" alt=""><img style="width:16px;height:16px" class="ic" src="icons/17.svg" alt="">Purchases</li>
+  <li><img style="width:10px;height:10px" class="ar" src="icons/14.svg" alt=""><img style="width:16px;height:16px" class="ic" src="icons/18.svg" alt="">Time Tracking</li>
+  <li class="n" style="margin-top:15px"><img style="width:16px;height:16px" class="ic" src="icons/19.svg" alt="">Banking</li>
+  <li><img style="width:10px;height:10px" class="ar" src="icons/14.svg" alt=""><img style="width:16px;height:16px" class="ic" src="icons/20.svg" alt="">Filing &amp; Compliance</li>
+  <li><img style="width:10px;height:10px" class="ar" src="icons/14.svg" alt=""><img style="width:16px;height:16px" class="ic" src="icons/21.svg" alt="">Accountant</li>
+  <li class="n"><img style="width:16px;height:16px" class="ic" src="icons/22.svg" alt="">Reports</li>
+  <li class="n"><img style="width:16px;height:16px" class="ic" src="icons/23.svg" alt="">Documents</li>
+ </ul>
+ <div class="apps">APPS</div>
+ <ul class="nav">
+  <li class="n"><img style="width:16px;height:16px" class="ic" src="icons/24.svg" alt="">Zoho Payroll</li>
+  <li class="n act"><img style="width:16px;height:16px" class="ic" src="icons/25.svg" alt="">Zoho Payments<img class="offer" src="icons/26.svg" alt="Offer" style="margin-left:4px;width:40px;height:16px"></li>
+ </ul>
+ <div class="conf">Configure Features <img src="icons/27.svg" alt="" style="width:14px;height:14px"></div>
+ <div class="tour"><i></i>Take a live product tour</div>
+ <div class="collapse"><img style="width:16px;height:16px" src="icons/28.svg" alt=""></div>
+</aside>
+
+<aside class="rbar">
+ <img style="height:16px;width:auto" src="icons/47.svg" alt=""><img style="height:16px;width:auto" src="icons/48.svg" alt=""><img style="height:16px;width:auto" src="icons/49.svg" alt="">
+ <div class="bell"><b>15</b></div>
+ <img style="height:16px;width:auto" src="icons/51.svg" alt=""><img style="height:16px;width:auto" src="icons/52.svg" alt="">
+ <div class="dots"></div>
+ <img style="height:16px;width:auto" src="icons/53.svg" alt="">
+ <div class="dots"></div>
+ <img style="height:16px;width:auto" src="icons/54.svg" alt=""><img style="height:16px;width:auto" src="icons/55.svg" alt="">
+ <div class="next"><img style="width:12px;height:12px" src="icons/56.svg" alt=""></div>
+</aside>
+
+<main>
+ <section class="hero"><div class="wrap">
+  <div class="hero-l">
+   <h1>Get paid with <img style="width:137.43px;height:36px" src="icons/29.svg" alt="Zoho Payments"></h1>
+   <p>A unified payments solution built to work effortlessly with your business apps, so you can collect payments online and in person, securely and seamlessly.</p>
+   <div class="btns"><button class="b1">Set Up Zoho Payments</button><button class="b2">Learn More</button></div>
+  </div>
+  <div class="fee">
+   <h2>Platform Fee<img style="width:120px;height:7.71px" src="icons/30.svg" alt=""></h2>
+   <a class="vp">View All Pricing <img style="width:12px;height:12px" src="icons/31.svg" alt=""></a>
+   <div class="row"><div class="l"><div><img style="height:16px;width:auto" src="icons/32.svg" alt="">UPI</div></div><span class="mid"></span><div class="r">Starts from<b>0.5% <small>per transaction</small></b></div></div>
+   <div class="row"><div class="l"><div><img style="width:17px;height:14px" src="icons/33.svg" alt="">Card</div><div><img style="width:16px;height:16px" src="icons/34.svg" alt="">Net Banking</div></div><span class="mid"></span><div class="r">Starts from<b>2% <small>per transaction</small></b></div></div>
+   <p class="note">Note: <b>18% GST</b> applies to platform fees as per GST regulations.</p>
+  </div>
+ </div></section>
+
+ <div class="cont">
+  <h2 class="why" style="margin-top:0">Choose how you want to get paid</h2>
+  <p class="sub">Set up online payments, in-person payments, or both. Each works on its own.</p>
+  <div class="opts">
+   <div class="opt"><div class="oh"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><h3>Online payments</h3></div>
+    <p>Collect UPI, card and net banking payments on invoices, payment links and the customer portal.</p>
+    <ul><li>UPI from 0.5%, cards and net banking from 2%</li><li>Payment links via email and WhatsApp</li><li>Payments auto-matched to invoices</li></ul>
+    <button class="b1">Set Up Online Payments</button></div>
+   <div class="opt"><div class="oh"><span class="ti2"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 10h.01M12 10h.01M15 10h.01M9 14h.01M12 14h.01M15 14h.01M9 18h6"/></svg></span><h3>In-person payments</h3></div>
+    <p>Accept card, UPI and contactless payments at the counter with Zoho Payments POS terminals.</p>
+    <ul><li>Terminals starting at ₹4,999*</li><li>Card, UPI QR and contactless</li><li>Same reports as online payments</li></ul>
+    <button class="b2">Set Up In-Person Payments</button></div>
+  </div>
+
+  <section class="banner"><div class="in">
+   <img style="width:153px;height:22px" class="badge" src="icons/35.svg" alt="Limited period offer">
+   <h3>Introducing POS Terminals</h3>
+   <h4>for In-Person Payments</h4>
+   <p class="d"><b>Accept card, UPI, and contactless payments</b> in person with a Zoho Payments POS terminal.</p>
+   <p class="it">* Introductory pricing. Prices are exclusive of 18% GST &amp; applicable monthly charges</p>
+   <a class="shop">Shop POS Terminals</a><a class="lm">Learn More<img style="width:12px;height:12px" src="icons/36.svg" alt=""></a>
+   <img class="posimg" src="icons/pos-terminals.webp" alt="POS terminals starting at ₹4,999 and ₹499">
+  </div></section>
+
+
+  <div class="sec">
+   <h2>Get started in 3 steps</h2>
+   <p class="sub">Set up Zoho Payments right from Zoho Books. You don't need a separate payment gateway account.</p>
+   <div class="steps">
+    <div class="step"><i>1</i><h5>Set up Zoho Payments</h5><p>Click <b>Set Up Zoho Payments</b> and enter your business details.</p></div>
+    <div class="step"><i>2</i><h5>Complete verification</h5><p>Submit your KYC details. Payment methods are enabled once your account is active.</p></div>
+    <div class="step"><i>3</i><h5>Start collecting</h5><p>Enable Pay Now on invoices or share payment links with customers.</p></div>
+   </div>
+  </div>
+
+  <div class="sec">
+   <h2>Online payment features</h2>
+   <p class="sub">No setup or maintenance fees. You pay only the platform fee per transaction.</p>
+   <div class="feat"><div class="fi"><span class="ti2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h1"/></svg></span><div><h5>UPI payments</h5><p>QR code, UPI ID, UPI Intent, RuPay credit cards on UPI and UPI AutoPay for recurring payments.</p><span class="tag">UPI from 0.5%</span></div></div><div class="fi"><span class="ti2"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h5>Cards and net banking</h5><p>Accept domestic credit and debit cards and net banking, with built-in fraud prevention.</p><span class="tag">From 2%</span></div></div><div class="fi"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><div><h5>Payment links</h5><p>Create a link and share it by email, WhatsApp or social media. No website needed.</p></div></div><div class="fi"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></span><div><h5>Pay Now on invoices</h5><p>Customers pay straight from the invoice, and it is marked as paid automatically.</p></div></div><div class="fi"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5"/></svg></span><div><h5>Recurring payments</h5><p>Collect repeat payments with UPI AutoPay for retainers and subscriptions.</p></div></div><div class="fi"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><div><h5>Payouts and reports</h5><p>UPI payouts in T+1 business days and cards in T+2. Track everything from Zoho Books.</p></div></div></div>
+  </div>
+
+  <h2 class="why" style="margin-top:48px">Why use Zoho Books with Zoho Payments?</h2>
+  <p class="sub">Collecting payments inside your accounting software has advantages a third-party gateway can't match:</p>
+  <div class="cards">
+   <img style="width:659px;height:112px" class="curves" src="icons/42.svg" alt=""><img class="curves2" src="icons/43.svg" alt="" style="display:none;width:222px;height:58px">
+   <div class="card"><img style="width:42px;height:42px" src="icons/37.svg" alt=""><h5>Pay Now on every invoice</h5><p>Add a payment option to invoices, estimates and payment links created in Zoho Books, so customers can pay the moment they receive them.</p></div><div class="card"><img style="width:42px;height:42px" src="icons/38.svg" alt=""><h5>Automatic reconciliation</h5><p>Payments are recorded against the right invoice and marked as paid automatically. No manual entry or matching.</p></div><div class="card"><img style="width:42px;height:42px" src="icons/39.svg" alt=""><h5>No third-party gateway account</h5><p>Zoho Payments is linked to Zoho Books automatically. Get started from the app without setting up a separate gateway.</p></div><div class="card"><img style="width:42px;height:42px" src="icons/40.svg" alt=""><h5>Payment insights in Books</h5><p>See payment status, payouts and analytics next to your invoices, customers and reports, without switching apps.</p></div><div class="card"><img style="width:42px;height:42px" src="icons/41.svg" alt=""><h5>One trusted solution</h5><p>Onboarding, support and your books stay with one vendor, backed by 25+ years of building reliable software.</p></div>
+  </div>
+  <p class="help">Payments are collected within India, in INR. Need help? <a>Contact us</a> or <a>read the help guide</a>.</p>
+ </div>
+</main>
+</body></html>
